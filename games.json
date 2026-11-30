@@ -154,6 +154,37 @@
       "released": "2026-11-26",
       "playMode": "self",
       "url": "https://parkbeommin.github.io/cuehop/"
+    },
+    {
+      "id": "threadrow",
+      "name": {
+        "ko": "알꿰기",
+        "en": "Threadrow"
+      },
+      "shortDescription": {
+        "ko": "막대에 알을 떨어뜨려 같은 색 넷을 먼저 이으면 이겨요. 한 판에 한 번, 상대 맨 위 알을 눌러 내 알로 바꿀 수 있어요. AI 다섯 단계나 친구와 한 기기로.",
+        "en": "Drop beads down the rods and be first to line up four. Once a game you may press the opponent's top bead into yours. Play five AI levels or a friend on one device."
+      },
+      "thumbnail": "assets/games/threadrow-thumb.webp",
+      "screenshots": [
+        "assets/games/threadrow-shot-1.webp",
+        "assets/games/threadrow-shot-2.webp",
+        "assets/games/threadrow-shot-3.webp"
+      ],
+      "tags": {
+        "ko": [
+          "보드",
+          "두뇌"
+        ],
+        "en": [
+          "Board",
+          "Strategy"
+        ]
+      },
+      "status": "live",
+      "released": "2026-11-30",
+      "playMode": "self",
+      "url": "https://parkbeommin.github.io/threadrow/"
     }
   ]
 }
