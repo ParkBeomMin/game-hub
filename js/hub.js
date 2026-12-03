@@ -162,18 +162,18 @@
       c.fillStyle = "#5fbf6a"; c.fillRect(210, 70, 6, 26); c.fillRect(206, 70, 12, 4);
     },
     threadrow(c, t) {
-      c.fillStyle = "#efe6d2"; c.fillRect(0, 0, W, H);
+      c.fillStyle = "#f3ebdd"; c.fillRect(0, 0, W, H);
       const fx = 34, fy = 22, fw = 172, fh = 140, u = 22, x0 = fx + 9, yb = fy + fh - 14;
-      c.fillStyle = "#6b4426"; rr(c, fx - 6, fy - 6, fw + 12, fh + 12, 10); c.fillStyle = "#f7f0e0"; rr(c, fx, fy, fw, fh, 6);
-      c.strokeStyle = "#b08a5a"; c.lineWidth = 2;
-      for (let i = 0; i < 7; i++) { const x = x0 + (i + 0.5) * u; c.beginPath(); c.moveTo(x, fy + 14); c.lineTo(x, yb); c.stroke(); }
-      c.fillStyle = "#6b4426"; c.fillRect(fx, yb, fw, 6);
+      c.fillStyle = "#8b5a36"; rr(c, fx - 6, fy - 6, fw + 12, fh + 12, 14); c.fillStyle = "#f4ead8"; rr(c, fx, fy, fw, fh, 8);
+      c.strokeStyle = "#b07a4a"; c.lineWidth = 3.2; c.lineCap = "round";
+      for (let i = 0; i < 7; i++) { const x = x0 + (i + 0.5) * u; c.beginPath(); c.moveTo(x, fy + 16); c.lineTo(x, yb); c.stroke(); }
+      c.fillStyle = "#8b5a36"; c.fillRect(fx, yb, fw, 8);
       const seq = [1, 2, 2, 3, 4, 3, 3, 4, 6, 4, 4]; // persimmon wins on the rising diagonal
       const cyc = t % 8, n = Math.min(seq.length, Math.floor(cyc / 0.5)), k = (cyc / 0.5) % 1, hgt = [0, 0, 0, 0, 0, 0, 0];
       const bead = (col, row, y, a) => { const x = x0 + (col + 0.5) * u, yy = y === undefined ? yb - 9 - row * 17 : y;
-        c.fillStyle = a ? "#d4481a" : "#1e4c8a"; if (a) { c.beginPath(); c.arc(x, yy, 8, 0, 7); c.fill(); }
-        else { c.beginPath(); for (let j = 0; j < 6; j++) { const an = j * Math.PI / 3; c.lineTo(x + Math.cos(an) * 9, yy + Math.sin(an) * 8); } c.fill(); }
-        c.fillStyle = "rgba(255,255,255,.35)"; c.beginPath(); c.arc(x - 2.5, yy - 3, 2.2, 0, 7); c.fill(); };
+        if (a) { const g = c.createRadialGradient(x - 2, yy - 2, 1, x, yy, 8); g.addColorStop(0, "#f08a5a"); g.addColorStop(0.55, "#e15a32"); g.addColorStop(1, "#b83c1c"); c.fillStyle = g; c.beginPath(); c.arc(x, yy, 8, 0, 7); c.fill(); c.fillStyle = "#7a2a14"; c.beginPath(); c.arc(x, yy, 2.2, 0, 7); c.fill(); }
+        else { const g = c.createRadialGradient(x - 2, yy - 2, 1, x, yy, 9); g.addColorStop(0, "#4d6fd0"); g.addColorStop(0.55, "#2a4cb3"); g.addColorStop(1, "#1a2f7a"); c.fillStyle = g; c.beginPath(); for (let j = 0; j < 6; j++) { const an = j * Math.PI / 3; c.lineTo(x + Math.cos(an) * 9, yy + Math.sin(an) * 7.5); } c.fill(); }
+        c.fillStyle = "rgba(255,255,255,.4)"; c.beginPath(); c.arc(x - 2.5, yy - 3, 2.2, 0, 7); c.fill(); };
       for (let i = 0; i < n; i++) { bead(seq[i], hgt[seq[i]], undefined, i % 2 === 0); hgt[seq[i]]++; }
       if (n < seq.length) { const col = seq[n], ty = yb - 9 - hgt[col] * 17; bead(col, 0, fy + 12 + (ty - fy - 12) * Math.min(1, k * k * 1.6), n % 2 === 0); }
       else { const p = Math.min(1, (cyc - seq.length * 0.5) / 0.6), a = [x0 + 1.5 * u - 8, yb - 9 + 8], z = [x0 + 4.5 * u + 8, yb - 9 - 3 * 17 - 8];
