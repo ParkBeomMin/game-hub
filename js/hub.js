@@ -59,26 +59,31 @@
   const rr = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, r) : c.rect(x, y, w, h); c.fill(); };
   const DRAW = {
     trayora(c, t) {
-      c.fillStyle = "#18203a"; c.fillRect(0, 0, W, H);
-      const s = 17, ox = 52, oy = 14, P = ["#4aa3e0", "#f2c230", "#6cbf5a", "#8a5cd6", "#e04848"];
+      const sky = c.createLinearGradient(0, 0, 0, H);
+      sky.addColorStop(0, "#1a1540"); sky.addColorStop(1, "#2a2460");
+      c.fillStyle = sky; c.fillRect(0, 0, W, H);
+      c.fillStyle = "#1c3a78"; rr(c, 46, 8, 148, 148, 10);
+      const s = 17, ox = 52, oy = 14, P = ["#e23b3b", "#f0c31a", "#4db84a", "#3db4f0", "#7a4ae0", "#e046c0", "#2ad4d8"];
       const board = ["........", "....3...", "1...33..", "11..23.4", "112.22.4", "0124.244", "01240444", "000..000"];
       const cyc = t % 4, clear = cyc > 2.0 && cyc < 2.9;
       for (let r = 0; r < 8; r++) for (let q = 0; q < 8; q++) {
         let ch = board[r][q];
         if (r === 7 && cyc > 1.7 && ch === ".") ch = "1";
         const x = ox + q * s, y = oy + r * s;
-        c.fillStyle = "#222c4a"; rr(c, x, y, s - 2, s - 2, 3);
+        c.fillStyle = "#c5cedd"; rr(c, x, y, s - 2, s - 2, 4);
+        c.fillStyle = "#9aa6bb"; rr(c, x + 2, y + 2, s - 6, s - 6, 3);
         if (ch === ".") continue;
-        if (r === 7 && clear) { c.fillStyle = Math.floor(t * 10) % 2 ? "#ffffff" : "#ffe680"; rr(c, x, y, s - 2, s - 2, 3); continue; }
+        if (r === 7 && clear) { c.fillStyle = Math.floor(t * 10) % 2 ? "#ffffff" : "#ffe680"; rr(c, x, y, s - 2, s - 2, 4); continue; }
         if (r === 7 && cyc >= 2.9) continue;
-        c.fillStyle = P[+ch % 5]; rr(c, x, y, s - 2, s - 2, 3);
-        c.fillStyle = "rgba(255,255,255,.28)"; c.fillRect(x + 2, y + 2, s - 6, 3);
+        c.fillStyle = P[+ch % 7]; rr(c, x, y, s - 2, s - 2, 4);
+        c.fillStyle = "rgba(255,255,255,.45)"; rr(c, x + 2, y + 2, s - 8, 4, 2);
       }
       if (cyc <= 1.7) { // a two-block piece travels from the tray into the gap
         const k = Math.min(1, cyc / 1.4), e = 1 - Math.pow(1 - k, 3);
         const tx = ox + 3 * s, ty = oy + 7 * s, sx = 196, sy = 150;
         const x = sx + (tx - sx) * e, y = sy + (ty - sy) * e;
-        c.fillStyle = P[1]; rr(c, x, y, s - 2, s - 2, 3); rr(c, x + s, y, s - 2, s - 2, 3);
+        c.fillStyle = P[1]; rr(c, x, y, s - 2, s - 2, 4); rr(c, x + s, y, s - 2, s - 2, 4);
+        c.fillStyle = "rgba(255,255,255,.45)"; rr(c, x + 2, y + 2, s - 8, 4, 2); rr(c, x + s + 2, y + 2, s - 8, 4, 2);
       }
     },
     swingloom(c, t) {
