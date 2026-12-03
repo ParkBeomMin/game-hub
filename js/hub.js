@@ -9,8 +9,8 @@
       empty: "Nothing released in the last 7 days.", released: (d) => `Released ${d}`, dockK: "NEW · just released", dockGo: "Play",
       date: (d) => `${d.getMonth() + 1}.${String(d.getDate()).padStart(2, "0")}`, longDate: (d) => d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }), title: "Game Hub — free browser games from Hanpan Gongbang", desc: "Free browser games, all made in-house at Hanpan Gongbang. No install, no sign-up. Phone or PC." },
   };
-  const TONES = { trayora: "#dcd3ff", swingloom: "#cfe6ff", rattlecart: "#ffe0c7", quiltrun: "#d3f0dc", cuehop: "#ffd8e3", threadrow: "#f1e4c8" };
-  const DOTS = { trayora: "#4aa3e0", swingloom: "#ffd84d", rattlecart: "#f2b630", quiltrun: "#4d7cf0", cuehop: "#e8483a", threadrow: "#d4481a" };
+  const TONES = { trayora: "#dcd3ff", swingloom: "#cfe6ff", rattlecart: "#ffe0c7", quiltrun: "#d3f0dc", cuehop: "#ffd8e3", threadrow: "#f1e4c8", handhoard: "#c6ebe6" };
+  const DOTS = { trayora: "#4aa3e0", swingloom: "#ffd84d", rattlecart: "#f2b630", quiltrun: "#4d7cf0", cuehop: "#e8483a", threadrow: "#d4481a", handhoard: "#1f8f86" };
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const S = { lang: readLang(), games: [], filter: "all" };
 
@@ -179,6 +179,21 @@
       else { const p = Math.min(1, (cyc - seq.length * 0.5) / 0.6), a = [x0 + 1.5 * u - 8, yb - 9 + 8], z = [x0 + 4.5 * u + 8, yb - 9 - 3 * 17 - 8];
         c.lineCap = "round"; c.strokeStyle = "#f7f0e0"; c.lineWidth = 5; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(a[0] + (z[0] - a[0]) * p, a[1] + (z[1] - a[1]) * p); c.stroke();
         c.strokeStyle = "#1a1714"; c.lineWidth = 2.2; c.stroke(); }
+    },
+    handhoard(c, t) {
+      c.fillStyle = "#bfe3da"; c.fillRect(0, 0, W, H);
+      c.fillStyle = "#f1f6f0"; rr(c, 12, 30, 216, 120, 16);
+      const cx = (i) => 48 + i * 29, yt = 74, yb = 108, pr = 12.5;
+      c.fillStyle = "#232a6b"; rr(c, 20, 40, 18, 100, 9); c.fillStyle = "#b8641e"; rr(c, 202, 40, 18, 100, 9);
+      for (let i = 0; i < 6; i++) { c.fillStyle = "#2b3380"; c.beginPath(); c.arc(cx(i), yt, pr, 0, 7); c.fill(); c.fillStyle = "#c8742a"; c.beginPath(); c.arc(cx(i), yb, pr, 0, 7); c.fill(); }
+      const seed = (x, y, k) => { c.fillStyle = "#f6ecd4"; c.beginPath(); c.ellipse(x, y, 4.2, 3.1, k, 0, 7); c.fill(); };
+      const heap = (x, y, n) => { for (let k = 0; k < n; k++) { const a = k * 2.4, r = k ? 6.2 : 0; seed(x + Math.cos(a) * r, y + Math.sin(a) * r * 0.8, k); } };
+      const cyc = t % 6, step = 0.45, go = cyc >= 1.2, sown = go ? Math.min(4, Math.floor((cyc - 1.2) / step)) : 0, k = Math.min(1, ((cyc - 1.2) / step) % 1);
+      const tx = [cx(3), cx(4), cx(5), 211], ty = [yb, yb, yb, 100];
+      for (let i = 0; i < 6; i++) { heap(cx(i), yt, 4); if (!(i === 2 && go)) heap(cx(i), yb, i === 3 || i === 4 || i === 5 ? 4 + (sown > i - 3 ? 1 : 0) : 4); }
+      heap(29, 90, 0); heap(211, 90, 0); for (let j = 0; j < Math.max(0, sown - 3); j++) seed(211 + (j % 2) * 2 - 1, 92 + j * 0, j);
+      if (go && sown < 4) { const x = cx(2) + (tx[sown] - cx(2)) * k, y = yb + (ty[sown] - yb) * k - Math.sin(k * Math.PI) * 16; seed(x, y, k * 3); }
+      if (cyc > 3.1 && cyc < 5) { c.strokeStyle = "rgba(184,100,30," + (0.8 - (cyc - 3.1) * 0.4) + ")"; c.lineWidth = 3; c.beginPath(); c.arc(211, 90, 8 + (cyc - 3.1) * 7, 0, 7); c.stroke(); }
     },
   };
   const live = new Set();
