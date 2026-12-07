@@ -20,6 +20,7 @@ body {
   background-image: radial-gradient(#d9cfbd 1px, transparent 1.2px); background-size: 22px 22px;
 }
 html[data-lang="ko"] .i18n-en, html[data-lang="en"] .i18n-ko { display: none !important; }
+html:not([data-games-ready]) [data-count] { visibility: hidden; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; cursor: pointer; }
 .wrap { width: min(100% - 32px, 1240px); margin-left: auto; margin-right: auto; }
@@ -29,7 +30,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* top bar */
 .top { position: sticky; top: 0; z-index: 20; background: rgba(243, 238, 228, .9); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--line); }
 .top-in { width: min(100% - 32px, 1240px); margin: 0 auto; height: 62px; display: flex; align-items: center; gap: 22px; }
-.brand { display: flex; align-items: center; gap: 10px; }
+.brand { display: flex; align-items: center; gap: 10px; min-height: 44px; }
 .brand-txt { display: flex; flex-direction: column; line-height: 1.05; }
 .brand-txt b { font-size: 17px; font-weight: 850; letter-spacing: -0.03em; }
 .brand-txt small { font-family: var(--mono); font-size: 10.5px; color: var(--mute); letter-spacing: 0; margin-top: 3px; }
@@ -38,7 +39,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .top-nav a:hover { background: var(--card); color: var(--ink); }
 .top-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
 .lang { display: flex; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
-.lang button { border: 0; background: none; font-family: var(--mono); font-size: 11.5px; font-weight: 700; padding: 5px 9px; border-radius: 999px; color: var(--mute); }
+.lang button { border: 0; background: none; font-family: var(--mono); font-size: 11.5px; font-weight: 700; padding: 0 12px; border-radius: 999px; color: var(--mute); min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
 .lang button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .btn-ink { display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: #fff; font-weight: 750; font-size: 14px; padding: 10px 16px; border-radius: 999px; box-shadow: 0 2px 0 #000; transition: transform .12s; }
 .btn-ink:hover { transform: translateY(-1px); }
@@ -109,7 +110,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .games-head h2 { margin: 0; font-size: 26px; font-weight: 900; letter-spacing: -0.04em; }
 .chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
 .chips::-webkit-scrollbar { display: none; }
-.chip { flex: none; border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 7px 14px; font-weight: 700; font-size: 13.5px; white-space: nowrap; }
+.chip { flex: none; border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 7px 14px; font-weight: 700; font-size: 13.5px; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; }
 .chip span { font-family: var(--mono); font-size: 11.5px; color: var(--mute); margin-left: 4px; }
 .chip[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
 .chip[aria-selected="true"] span { color: var(--butter); }
@@ -155,7 +156,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ad-slot:has(ins.adsbygoogle[data-ad-status="filled"]) .ad-frame { min-height: 0; border-style: solid; }
 html:not([data-ad-preview]) .ad-rail:has(ins.adsbygoogle[data-ad-status="unfilled"]) { display: none; }
 
-.foot { margin-top: 48px; padding: 22px 0 calc(30px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 13px; color: var(--ink2); }
+.foot { margin-top: 48px; padding: 22px 0 calc(96px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 13px; color: var(--ink2); }
 
 .dock { display: none; }
 

@@ -12,7 +12,7 @@
   const TONES = { trayora: "#dcd3ff", swingloom: "#cfe6ff", rattlecart: "#ffe0c7", quiltrun: "#d3f0dc", cuehop: "#ffd8e3", threadrow: "#f1e4c8", handhoard: "#c6ebe6", pegpatch: "#e6f0b8" };
   const DOTS = { trayora: "#4aa3e0", swingloom: "#ffd84d", rattlecart: "#f2b630", quiltrun: "#4d7cf0", cuehop: "#e8483a", threadrow: "#d4481a", handhoard: "#1f8f86", pegpatch: "#e07a2a" };
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const S = { lang: readLang(), games: [], filter: "all" };
+  const S = { lang: readLang(), games: [], filter: "all", ready: false };
 
   function readLang() {
     let s = null; try { s = localStorage.getItem(LANG_KEY); } catch (e) {}
@@ -344,8 +344,11 @@
     live.clear();
     const g = newest(), lv = chronological().filter(playable);
     hero(g); grid(); releaseLog(); dock(g);
-    document.querySelectorAll("[data-count]").forEach((n) => (n.textContent = String(lv.length)));
-    document.querySelectorAll("[data-names]").forEach((n) => (n.textContent = lv.map((x) => loc(x.name)).join(", ")));
+    if (S.ready) {
+      document.querySelectorAll("[data-count]").forEach((n) => (n.textContent = String(lv.length)));
+      document.querySelectorAll("[data-names]").forEach((n) => (n.textContent = lv.map((x) => loc(x.name)).join(", ")));
+      html.setAttribute("data-games-ready", "");
+    }
   }
   document.addEventListener("click", (e) => {
     const b = e.target.closest && e.target.closest("[data-set-lang]");
@@ -362,6 +365,7 @@
       if (!r.ok) throw new Error("games.json " + r.status);
       const d = await r.json();
       S.games = (Array.isArray(d) ? d : d.games || []).filter((g) => g && g.id);
+      S.ready = true;
       render();
     } catch (err) { console.error(err); document.getElementById("games-error").hidden = false; }
   }
