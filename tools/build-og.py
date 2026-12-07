@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PAPER = (243, 238, 228); DOT = (217, 207, 189); INK = (29, 27, 23); INK2 = (74, 70, 62); MUTE = (138, 131, 118)
 CORAL = (255, 91, 58); BUTTER = (255, 216, 77); CARD = (255, 253, 248)
 # Keep in sync with TONES in js/hub.js. Unknown ids get a hue from their id, like the site does.
-TONES = {"trayora": "#dcd3ff", "swingloom": "#cfe6ff", "rattlecart": "#ffe0c7", "quiltrun": "#d3f0dc", "cuehop": "#ffd8e3", "threadrow": "#f1e4c8", "handhoard": "#c6ebe6"}
+TONES = {"trayora": "#dcd3ff", "swingloom": "#cfe6ff", "rattlecart": "#ffe0c7", "quiltrun": "#d3f0dc", "cuehop": "#ffd8e3", "threadrow": "#f1e4c8", "handhoard": "#c6ebe6", "pegpatch": "#e6f0b8"}
 FONT = "/usr/share/fonts/truetype/sand-box/custom/Pretendard/Pretendard-{}.otf"
 MONO = "/usr/share/fonts/truetype/sand-box/google/IBM Plex Mono/IBMPlexMono-Bold.ttf"
 f = lambda w, s: ImageFont.truetype(FONT.format(w), s)

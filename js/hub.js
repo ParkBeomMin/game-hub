@@ -9,8 +9,8 @@
       empty: "Nothing released in the last 7 days.", released: (d) => `Released ${d}`, dockK: "NEW · just released", dockGo: "Play",
       date: (d) => `${d.getMonth() + 1}.${String(d.getDate()).padStart(2, "0")}`, longDate: (d) => d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }), title: "Game Hub — free browser games from Hanpan Gongbang", desc: "Free browser games, all made in-house at Hanpan Gongbang. No install, no sign-up. Phone or PC." },
   };
-  const TONES = { trayora: "#dcd3ff", swingloom: "#cfe6ff", rattlecart: "#ffe0c7", quiltrun: "#d3f0dc", cuehop: "#ffd8e3", threadrow: "#f1e4c8", handhoard: "#c6ebe6" };
-  const DOTS = { trayora: "#4aa3e0", swingloom: "#ffd84d", rattlecart: "#f2b630", quiltrun: "#4d7cf0", cuehop: "#e8483a", threadrow: "#d4481a", handhoard: "#1f8f86" };
+  const TONES = { trayora: "#dcd3ff", swingloom: "#cfe6ff", rattlecart: "#ffe0c7", quiltrun: "#d3f0dc", cuehop: "#ffd8e3", threadrow: "#f1e4c8", handhoard: "#c6ebe6", pegpatch: "#e6f0b8" };
+  const DOTS = { trayora: "#4aa3e0", swingloom: "#ffd84d", rattlecart: "#f2b630", quiltrun: "#4d7cf0", cuehop: "#e8483a", threadrow: "#d4481a", handhoard: "#1f8f86", pegpatch: "#e07a2a" };
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const S = { lang: readLang(), games: [], filter: "all" };
 
@@ -234,6 +234,20 @@
       heap(29, 90, 0); heap(211, 90, 0); for (let j = 0; j < Math.max(0, sown - 3); j++) seed(211 + (j % 2) * 2 - 1, 92 + j * 0, j);
       if (go && sown < 4) { const x = cx(2) + (tx[sown] - cx(2)) * k, y = yb + (ty[sown] - yb) * k - Math.sin(k * Math.PI) * 16; seed(x, y, k * 3); }
       if (cyc > 3.1 && cyc < 5) { c.strokeStyle = "rgba(255,248,220," + (0.9 - (cyc - 3.1) * 0.45) + ")"; c.lineWidth = 3; c.beginPath(); c.arc(211, 90, 8 + (cyc - 3.1) * 7, 0, 7); c.stroke(); }
+    },
+    pegpatch(c, t) {
+      c.fillStyle = "#e6f0b8"; c.fillRect(0, 0, W, H);
+      c.fillStyle = "#cf8550"; rr(c, 24, 8, 192, 164, 16); c.fillStyle = "#fbf1da"; rr(c, 29, 13, 182, 154, 12);
+      const N = 4, S = 36, X0 = 48, Y0 = 32, px = (i) => X0 + i * S, py = (j) => Y0 + j * S;
+      const seq = [[0, 0, 0], [1, 0, 0], [0, 0, 1], [0, 1, 0], [2, 1, 1], [1, 1, 1], [3, 2, 0], [1, 2, 1]];
+      const cyc = t % 6, n = Math.min(seq.length, Math.floor(cyc / 0.55)), claim = cyc > 2.4 && cyc < 4.4 ? (cyc - 2.4) / 2 : -1;
+      c.fillStyle = "#dcc9a0"; for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) rr(c, px(i) + 5, py(j) + 5, S - 10, S - 10, 6);
+      if (claim >= 0) { c.fillStyle = "#8fd3ee"; rr(c, px(0) + 3, py(0) + 3, S - 6, S - 6, 6); c.fillStyle = "#1c5b78"; c.beginPath(); c.arc(px(0) + S / 2, py(0) + S / 2, 5 + claim * 3, 0, 7); c.fill(); }
+      c.strokeStyle = "#a8643a"; c.lineWidth = 5; c.lineCap = "round";
+      const fixed = [[0, 0, 0], [0, 0, 1], [0, 1, 0], [1, 0, 1]];
+      for (const [i, j, v] of fixed.concat(seq.slice(0, n).map(([i, j, v]) => [i + 1, j + 1, v]).filter(([i, j]) => i < N && j < N))) { c.beginPath(); c.moveTo(px(i), py(j)); c.lineTo(v ? px(i) : px(i + 1), v ? py(j + 1) : py(j)); c.stroke(); }
+      c.fillStyle = "#cf8550"; for (let i = 0; i <= N; i++) for (let j = 0; j <= N; j++) { c.beginPath(); c.arc(px(i), py(j), 4.2, 0, 7); c.fill(); }
+      c.fillStyle = "#e07a2a"; c.beginPath(); c.arc(px(1) + S / 2, py(2) + S / 2, 0.01 + (cyc > 4.5 ? 6 : 0), 0, 7); c.fill();
     },
   };
   const live = new Set();

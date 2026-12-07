@@ -216,6 +216,37 @@
       "released": "2026-12-03",
       "playMode": "self",
       "url": "https://parkbeommin.github.io/handhoard/"
+    },
+    {
+      "id": "pegpatch",
+      "name": {
+        "ko": "말뚝텃밭",
+        "en": "Pegpatch"
+      },
+      "shortDescription": {
+        "ko": "말뚝 사이에 울타리를 하나씩 긋고, 네 변을 모두 두른 텃밭 칸을 내 것으로! 칸을 먹으면 한 번 더. AI 여섯 단계나 친구와 한 기기로.",
+        "en": "Lay fences between the pegs, one at a time, and close the fourth side of a plot to claim it. Claim a plot and move again! Play six AI levels or a friend on one device."
+      },
+      "thumbnail": "assets/games/pegpatch-thumb.webp",
+      "screenshots": [
+        "assets/games/pegpatch-shot-1.webp",
+        "assets/games/pegpatch-shot-2.webp",
+        "assets/games/pegpatch-shot-3.webp"
+      ],
+      "tags": {
+        "ko": [
+          "보드",
+          "두뇌"
+        ],
+        "en": [
+          "Board",
+          "Strategy"
+        ]
+      },
+      "status": "live",
+      "playMode": "self",
+      "released": "2026-12-07",
+      "url": "https://parkbeommin.github.io/pegpatch/"
     }
   ]
 }
