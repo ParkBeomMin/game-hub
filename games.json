@@ -247,6 +247,37 @@
       "playMode": "self",
       "released": "2026-12-07",
       "url": "https://parkbeommin.github.io/pegpatch/"
+    },
+    {
+      "id": "clapchain",
+      "name": {
+        "ko": "딸깍줄",
+        "en": "Clapchain"
+      },
+      "shortDescription": {
+        "ko": "끝의 눈이 같은 도미노 패를 딸깍 이어 놓아 손패를 먼저 비우는 2인 블록 도미노. AI 여섯 단계나 친구와 한 기기로.",
+        "en": "Click matching dominoes onto the open ends of the chain and empty your hand first. Block dominoes for two: play six AI levels or a friend on one device."
+      },
+      "thumbnail": "assets/games/clapchain-thumb.webp",
+      "screenshots": [
+        "assets/games/clapchain-shot-1.webp",
+        "assets/games/clapchain-shot-2.webp",
+        "assets/games/clapchain-shot-3.webp"
+      ],
+      "tags": {
+        "ko": [
+          "보드",
+          "두뇌"
+        ],
+        "en": [
+          "Board",
+          "Strategy"
+        ]
+      },
+      "status": "live",
+      "playMode": "self",
+      "released": "2026-12-14",
+      "url": "https://parkbeommin.github.io/clapchain/"
     }
   ]
 }
