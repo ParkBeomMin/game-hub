@@ -286,9 +286,15 @@
         "en": "Mochleap"
       },
       "shortDescription": {
-        "ko": "작은 6×6 판에서 딸기떡과 쑥떡이 통통 뛰어넘어 상대 말을 잡는 2인 체커. AI 여섯 단계나 친구와 한 기기로.",
-        "en": "Hop strawberry and mugwort mochi over your rival's pieces on a small 6×6 board. Checkers for two: play six AI levels or a friend on one device."
+        "ko": "작은 6×6 판에서 딸기떡과 쑥떡이 통통 뛰어넘어 상대 말을 잡는 2인 체커. AI 다섯 단계나 친구와 한 기기로.",
+        "en": "Hop strawberry and mugwort mochi over your rival's pieces on a small 6×6 board. Checkers for two: play five AI levels or a friend on one device."
       },
+      "thumbnail": "assets/games/mochleap-thumb.webp",
+      "screenshots": [
+        "assets/games/mochleap-shot-1.webp",
+        "assets/games/mochleap-shot-2.webp",
+        "assets/games/mochleap-shot-3.webp"
+      ],
       "tags": {
         "ko": [
           "보드",
@@ -299,8 +305,10 @@
           "Strategy"
         ]
       },
-      "status": "soon",
-      "playMode": "self"
+      "status": "live",
+      "playMode": "self",
+      "released": "2026-12-17",
+      "url": "https://parkbeommin.github.io/mochleap/"
     }
   ]
 }
