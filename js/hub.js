@@ -2,15 +2,15 @@
 (() => {
   const LANG_KEY = "gamehub.lang.v1";
   const T = {
-    ko: { newest: "방금 나온 신작", play: "바로 시작", noSign: "가입 · 설치 없음", all: "전체", recent: "최근 7일", newStamp: "NEW",
+    ko: { newest: "방금 나온 신작", play: "바로 시작", noSign: "가입 · 설치 없음", all: "전체", recent: "최근 7일", newStamp: "NEW", soon: "출시 예정",
       empty: "최근 7일 안에 나온 게임이 없어요.", released: (d) => `${d} 공개`, dockK: "NEW · 방금 나온 게임", dockGo: "한 판 하기",
       date: (d) => `${d.getMonth() + 1}.${String(d.getDate()).padStart(2, "0")}`, longDate: (d) => `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일`, title: "게임 허브 — 한판공방의 무료 브라우저 게임", desc: "한판공방에서 직접 만든 무료 브라우저 게임. 설치도 가입도 없이 휴대폰이나 PC에서 바로 한 판." },
-    en: { newest: "Just released", play: "Play now", noSign: "No sign-up · no install", all: "All", recent: "Last 7 days", newStamp: "NEW",
+    en: { newest: "Just released", play: "Play now", noSign: "No sign-up · no install", all: "All", recent: "Last 7 days", newStamp: "NEW", soon: "Coming soon",
       empty: "Nothing released in the last 7 days.", released: (d) => `Released ${d}`, dockK: "NEW · just released", dockGo: "Play",
       date: (d) => `${d.getMonth() + 1}.${String(d.getDate()).padStart(2, "0")}`, longDate: (d) => d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }), title: "Game Hub — free browser games from Hanpan Gongbang", desc: "Free browser games, all made in-house at Hanpan Gongbang. No install, no sign-up. Phone or PC." },
   };
-  const TONES = { trayora: "#dcd3ff", swingloom: "#cfe6ff", rattlecart: "#ffe0c7", quiltrun: "#d3f0dc", cuehop: "#ffd8e3", threadrow: "#f1e4c8", handhoard: "#c6ebe6", pegpatch: "#e6f0b8" };
-  const DOTS = { trayora: "#4aa3e0", swingloom: "#ffd84d", rattlecart: "#f2b630", quiltrun: "#4d7cf0", cuehop: "#e8483a", threadrow: "#d4481a", handhoard: "#1f8f86", pegpatch: "#e07a2a" };
+  const TONES = { trayora: "#dcd3ff", swingloom: "#cfe6ff", rattlecart: "#ffe0c7", quiltrun: "#d3f0dc", cuehop: "#ffd8e3", threadrow: "#f1e4c8", handhoard: "#c6ebe6", pegpatch: "#e6f0b8", mochleap: "#fbe3d3" };
+  const DOTS = { trayora: "#4aa3e0", swingloom: "#ffd84d", rattlecart: "#f2b630", quiltrun: "#4d7cf0", cuehop: "#e8483a", threadrow: "#d4481a", handhoard: "#1f8f86", pegpatch: "#e07a2a", mochleap: "#e8749a" };
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const S = { lang: readLang(), games: [], filter: "all", ready: false };
 
@@ -249,6 +249,49 @@
       c.fillStyle = "#cf8550"; for (let i = 0; i <= N; i++) for (let j = 0; j <= N; j++) { c.beginPath(); c.arc(px(i), py(j), 4.2, 0, 7); c.fill(); }
       c.fillStyle = "#e07a2a"; c.beginPath(); c.arc(px(1) + S / 2, py(2) + S / 2, 0.01 + (cyc > 4.5 ? 6 : 0), 0, 7); c.fill();
     },
+    mochleap(c, t) { // code-drawn teaser: mochi pieces on a honey-wood 6×6 tray (no art yet)
+      const bg = c.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, "#fff6e6"); bg.addColorStop(1, "#ffe8cf");
+      c.fillStyle = bg; c.fillRect(0, 0, W, H);
+      c.fillStyle = "rgba(255,214,120,.35)"; c.beginPath(); c.arc(214, 22, 46, 0, 7); c.fill();
+      const N = 6, S = 23, X0 = 51, Y0 = 21, cx = (i) => X0 + i * S + S / 2, cy = (j) => Y0 + j * S + S / 2;
+      c.fillStyle = "#b8793f"; rr(c, X0 - 9, Y0 - 9 + 3, N * S + 18, N * S + 18, 12);
+      c.fillStyle = "#d99a55"; rr(c, X0 - 9, Y0 - 9, N * S + 18, N * S + 18, 12);
+      for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { c.fillStyle = (i + j) % 2 ? "#cf965a" : "#fbefd9"; c.fillRect(X0 + i * S, Y0 + j * S, S, S); }
+      const mochi = (x, y, pink, king, sq) => {
+        const r = 8.6, k = sq || 1;
+        c.fillStyle = "rgba(74,47,42,.22)"; c.beginPath(); c.ellipse(x, y + 5, r + 1, r * 0.55, 0, 0, 7); c.fill();
+        if (king) { c.fillStyle = pink ? "#f2b3c4" : "#33663a"; c.beginPath(); c.ellipse(x, y + 1, r + 1, r * 0.8, 0, 0, 7); c.fill(); y -= 5; }
+        const g = c.createRadialGradient(x - 3, y - 3, 1, x, y, r + 1);
+        if (pink) { g.addColorStop(0, "#ffe6ec"); g.addColorStop(0.7, "#ffd3de"); g.addColorStop(1, "#f2b3c4"); }
+        else { g.addColorStop(0, "#5a9a5e"); g.addColorStop(0.7, "#3f7a45"); g.addColorStop(1, "#2f6136"); }
+        c.save(); c.translate(x, y); c.scale(1, k); c.translate(-x, -y);
+        c.fillStyle = g; c.beginPath(); c.ellipse(x, y, r + 1, r * 0.82, 0, 0, 7); c.fill();
+        c.strokeStyle = "#4a2f2a"; c.lineWidth = 1.6; c.stroke();
+        c.fillStyle = pink ? "#d98aa2" : "#cfe6c4"; c.beginPath();
+        if (pink) c.arc(x, y, 2.1, 0, 7); else c.ellipse(x, y, 1.6, 3.2, Math.PI / 4, 0, 7);
+        c.fill();
+        if (king) { c.fillStyle = pink ? "#4a2f2a" : "#ffffff"; for (let q = 0; q < 5; q++) { const a = q * Math.PI * 2 / 5 - Math.PI / 2; c.beginPath(); c.arc(x + Math.cos(a) * 2.4, y - 5.5 + Math.sin(a) * 2.4, 1.3, 0, 7); c.fill(); } }
+        c.restore();
+      };
+      // pieces: [col, row, pink, king]
+      const P = [[1, 0, 0], [3, 0, 0], [5, 0, 0], [0, 1, 0], [2, 1, 0], [4, 1, 0], [3, 2, 0],
+                 [1, 4, 1], [3, 4, 1], [5, 4, 1], [0, 5, 1], [2, 5, 1], [4, 5, 1], [2, 3, 1, 1]];
+      const cyc = t % 6;
+      // pink king at (2,3) jumps green at (3,2) landing on (4,1)
+      const mv = cyc > 1.2 && cyc < 2.2 ? (cyc - 1.2) : cyc >= 2.2 ? 1 : 0;
+      const e = mv < 0.5 ? 2 * mv * mv : 1 - Math.pow(-2 * mv + 2, 2) / 2;
+      const capturedGone = mv >= 0.5 && cyc < 5.4;
+      for (const [i, j, pink, king] of P) {
+        if (!pink && i === 3 && j === 2 && capturedGone) continue;
+        if (pink && king && i === 2 && j === 3 && mv > 0 && cyc < 5.4) continue;
+        mochi(cx(i), cy(j), pink, king);
+      }
+      if (mv > 0 && cyc < 5.4) {
+        const x = cx(2) + (cx(4) - cx(2)) * e, y = cy(3) + (cy(1) - cy(3)) * e - Math.sin(Math.PI * e) * 16;
+        mochi(x, y, 1, 1, 1 + Math.sin(Math.PI * e) * 0.12);
+      }
+    },
   };
   const live = new Set();
   function cartridge(g) {
@@ -260,8 +303,10 @@
       const item = { c, draw, seen: false }; screen._item = item;
       draw(c, 1.3);
       if (!reduce && "IntersectionObserver" in window) io.observe(screen);
-    } else {
+    } else if (g.thumbnail) {
       screen = el("img", { src: g.thumbnail, alt: loc(g.name), loading: "lazy" });
+    } else { // no art yet and no code drawing: plain tinted screen, never a broken image
+      screen = el("div", { class: "cart-ph", role: "img", "aria-label": loc(g.name), style: { background: tone(g) } });
     }
     return el("div", { class: "cart", style: { "--dot": dot(g) } }, [screen, el("div", { class: "cart-lbl" }, [el("span", { text: no(g) }), el("i")])]);
   }
@@ -293,21 +338,27 @@
     );
   }
   function card(g, isNew) {
-    const d = dateOf(g);
-    return el("a", { class: "card", href: g.url, style: { "--tone": tone(g) } }, [
-      isNew ? el("span", { class: "stamp", text: T[S.lang].newStamp }) : null,
+    const d = dateOf(g), ok = playable(g);
+    const body = [
+      !ok ? el("span", { class: "stamp stamp-soon", text: T[S.lang].soon }) : isNew ? el("span", { class: "stamp", text: T[S.lang].newStamp }) : null,
       el("div", { class: "card-tile" }, [cartridge(g)]),
       el("div", { class: "card-body" }, [
         el("div", { class: "card-title" }, [el("h3", { text: loc(g.name) }), el("span", { text: d ? T[S.lang].date(d) : "" })]),
         el("p", { class: "card-desc", text: loc(g.shortDescription) }),
-        el("div", { class: "card-foot" }, [el("div", { class: "tags" }, tagsOf(g).map((x) => el("span", { class: "tag", text: x }))), el("span", { class: "go", "aria-hidden": "true" }, [arrow()])]),
+        el("div", { class: "card-foot" }, [el("div", { class: "tags" }, tagsOf(g).map((x) => el("span", { class: "tag", text: x }))), ok ? el("span", { class: "go", "aria-hidden": "true" }, [arrow()]) : el("span", { class: "soon-pill", text: T[S.lang].soon })]),
       ]),
-    ]);
+    ];
+    // coming-soon games are a plain, non-clickable card (no link)
+    return ok ? el("a", { class: "card", href: g.url, style: { "--tone": tone(g) } }, body)
+      : el("div", { class: "card is-soon", "aria-disabled": "true", style: { "--tone": tone(g) } }, body);
   }
   function isRecent(g) { const d = dateOf(g); return d && Date.now() - d.getTime() < 7 * 864e5; }
   function grid() {
-    const all = chronological().filter(playable).reverse(), top = newest();
-    const recent = all.filter(isRecent);
+    const chrono = chronological(), top = newest();
+    const liveAll = chrono.filter(playable).reverse();
+    const soonAll = chrono.filter((g) => !playable(g)).reverse(); // coming-soon cards lead the "all" list
+    const all = soonAll.concat(liveAll);
+    const recent = liveAll.filter(isRecent);
     const chips = document.getElementById("chips");
     chips.replaceChildren(...[["all", T[S.lang].all, all.length], ["recent", T[S.lang].recent, recent.length]].map(([k, label, n]) =>
       el("button", { class: "chip", type: "button", role: "tab", "aria-selected": String(S.filter === k), "data-filter": k }, [label, el("span", { text: String(n) })])));

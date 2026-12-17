@@ -209,3 +209,12 @@ html:not([data-ad-preview]) .ad-rail:has(ins.adsbygoogle[data-ad-status="unfille
 .nf-box .cart .nf-screen { aspect-ratio: 4 / 3; border-radius: 9px; background: #18203a; display: grid; place-items: center; font-family: var(--mono); font-weight: 700; font-size: 64px; color: var(--butter); letter-spacing: -0.04em; }
 .nf-box h1 { margin: 10px 0 0; font-size: clamp(24px, 4vw, 34px); font-weight: 900; letter-spacing: -0.04em; }
 .nf-box p { margin: 0; color: var(--ink2); }
+
+/* coming-soon cards: shown, but not clickable */
+.card.is-soon { cursor: default; border-style: dashed; }
+.card.is-soon:hover { transform: none; border-color: var(--line); box-shadow: none; }
+.card.is-soon:hover .cart { transform: none; }
+.stamp-soon { background: var(--ink); }
+.soon-pill { flex: none; font-size: 11px; font-weight: 700; color: var(--mute); border: 1px dashed var(--line); border-radius: 999px; padding: 4px 9px; white-space: nowrap; }
+.cart .cart-ph { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 9px; }
+.card .cart .cart-ph { border-radius: 7px; }

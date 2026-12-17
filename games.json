@@ -278,6 +278,29 @@
       "playMode": "self",
       "released": "2026-12-14",
       "url": "https://parkbeommin.github.io/clapchain/"
+    },
+    {
+      "id": "mochleap",
+      "name": {
+        "ko": "쫀득뜀",
+        "en": "Mochleap"
+      },
+      "shortDescription": {
+        "ko": "작은 6×6 판에서 딸기떡과 쑥떡이 통통 뛰어넘어 상대 말을 잡는 2인 체커. AI 여섯 단계나 친구와 한 기기로.",
+        "en": "Hop strawberry and mugwort mochi over your rival's pieces on a small 6×6 board. Checkers for two: play six AI levels or a friend on one device."
+      },
+      "tags": {
+        "ko": [
+          "보드",
+          "두뇌"
+        ],
+        "en": [
+          "Board",
+          "Strategy"
+        ]
+      },
+      "status": "soon",
+      "playMode": "self"
     }
   ]
 }
