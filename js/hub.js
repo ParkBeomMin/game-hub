@@ -249,55 +249,6 @@
       c.fillStyle = "#cf8550"; for (let i = 0; i <= N; i++) for (let j = 0; j <= N; j++) { c.beginPath(); c.arc(px(i), py(j), 4.2, 0, 7); c.fill(); }
       c.fillStyle = "#e07a2a"; c.beginPath(); c.arc(px(1) + S / 2, py(2) + S / 2, 0.01 + (cyc > 4.5 ? 6 : 0), 0, 7); c.fill();
     },
-    plopkeel(c, t) { // code-drawn teaser: toy boats hidden under foam tiles in a sunny bubble cove (no art yet)
-      const bg = c.createLinearGradient(0, 0, 0, H);
-      bg.addColorStop(0, "#e3f8fc"); bg.addColorStop(1, "#bde9f3");
-      c.fillStyle = bg; c.fillRect(0, 0, W, H);
-      c.fillStyle = "rgba(255,226,140,.45)"; c.beginPath(); c.arc(216, 20, 44, 0, 7); c.fill();
-      const N = 7, S = 19, X0 = 53.5, Y0 = 23.5, cx = (i) => X0 + i * S + S / 2, cy = (j) => Y0 + j * S + S / 2;
-      const bob = Math.sin(t * 1.6) * 1.2;
-      c.fillStyle = "#2f8fb0"; rr(c, X0 - 7, Y0 - 7 + 3, N * S + 14, N * S + 14, 11);
-      c.fillStyle = "#4fb3d1"; rr(c, X0 - 7, Y0 - 7, N * S + 14, N * S + 14, 11);
-      c.fillStyle = "#8fd8ea"; c.fillRect(X0, Y0, N * S, N * S);
-      const foam = (i, j) => {
-        const x = X0 + i * S + 1.5, y = Y0 + j * S + 1.5, w = S - 3;
-        c.fillStyle = "#ffffff"; rr(c, x, y, w, w, 4.5);
-        c.fillStyle = "rgba(170,222,236,.7)"; c.beginPath(); c.arc(x + w * 0.7, y + w * 0.68, 2.4, 0, 7); c.fill();
-        c.fillStyle = "rgba(255,255,255,.95)"; c.beginPath(); c.arc(x + w * 0.32, y + w * 0.3, 2.2, 0, 7); c.fill();
-      };
-      const ring = (i, j) => { // miss: clear water with a ripple ring
-        const x = cx(i), y = cy(j);
-        c.fillStyle = "#7ccfe3"; rr(c, X0 + i * S + 1.5, Y0 + j * S + 1.5, S - 3, S - 3, 4.5);
-        c.strokeStyle = "#ffffff"; c.lineWidth = 1.6;
-        c.beginPath(); c.arc(x, y, 5.2, 0, 7); c.stroke();
-        c.beginPath(); c.arc(x, y, 2.2, 0, 7); c.stroke();
-      };
-      const star = (x, y, r) => {
-        c.fillStyle = "#ff7f6e"; c.beginPath();
-        for (let q = 0; q < 10; q++) { const a = q * Math.PI / 5 - Math.PI / 2, rr2 = q % 2 ? r * 0.45 : r; c.lineTo(x + Math.cos(a) * rr2, y + Math.sin(a) * rr2); }
-        c.closePath(); c.fill();
-        c.strokeStyle = "#c9553f"; c.lineWidth = 1; c.stroke();
-      };
-      const open = (i, j) => { c.fillStyle = "#7ccfe3"; rr(c, X0 + i * S + 1.5, Y0 + j * S + 1.5, S - 3, S - 3, 4.5); };
-      // found boat: 3-cell sailboat lying across row 5, cols 1..3, with a gold halo
-      const boatCells = [[1, 5], [2, 5], [3, 5]];
-      const miss = [[0, 0], [3, 1], [5, 0], [6, 3], [0, 3], [4, 6], [6, 6], [2, 2]];
-      const hit = [[5, 2], [5, 3]]; // a boat found so far, not yet complete
-      for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
-        if (miss.some(([a, b]) => a === i && b === j)) ring(i, j);
-        else if (hit.some(([a, b]) => a === i && b === j) || boatCells.some(([a, b]) => a === i && b === j)) open(i, j);
-        else foam(i, j);
-      }
-      c.strokeStyle = "rgba(255,205,80,.9)"; c.lineWidth = 2.4;
-      c.beginPath(); c.roundRect ? c.roundRect(cx(1) - S / 2 + 0.5, cy(5) - S / 2 + 0.5, 3 * S - 1, S - 1, 6) : c.rect(cx(1) - S / 2, cy(5) - S / 2, 3 * S, S); c.stroke();
-      const bx = cx(2), by = cy(5) + bob * 0.6;
-      c.fillStyle = "#f6d38a"; c.beginPath(); c.moveTo(bx - 22, by + 1); c.lineTo(bx + 22, by + 1); c.quadraticCurveTo(bx + 16, by + 8, bx, by + 8); c.quadraticCurveTo(bx - 16, by + 8, bx - 22, by + 1); c.closePath(); c.fill();
-      c.strokeStyle = "#a8743a"; c.lineWidth = 1.2; c.stroke();
-      c.strokeStyle = "#a8743a"; c.beginPath(); c.moveTo(bx, by + 1); c.lineTo(bx, by - 9); c.stroke();
-      c.fillStyle = "#ffffff"; c.beginPath(); c.moveTo(bx + 1.5, by - 9); c.lineTo(bx + 1.5, by - 0.5); c.lineTo(bx + 10, by - 0.5); c.closePath(); c.fill();
-      c.fillStyle = "#ffd1dc"; c.beginPath(); c.moveTo(bx - 1.5, by - 8); c.lineTo(bx - 1.5, by - 0.5); c.lineTo(bx - 8, by - 0.5); c.closePath(); c.fill();
-      for (const [i, j] of hit) star(cx(i), cy(j) + bob * 0.4, 6);
-    },
   };
   const live = new Set();
   function cartridge(g) {
