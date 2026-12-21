@@ -309,6 +309,29 @@
       "playMode": "self",
       "released": "2026-12-17",
       "url": "https://parkbeommin.github.io/mochleap/"
+    },
+    {
+      "id": "plopkeel",
+      "name": {
+        "ko": "퐁당숨배",
+        "en": "Plopkeel"
+      },
+      "shortDescription": {
+        "ko": "햇살 비치는 거품항구에 숨은 장난감 배를 거품을 톡톡 걷어 찾아내는 숨바꼭질 추리 게임. 7×7 기본 판과 10×10 정식 판에서 AI 여섯 단계나 친구와 한 기기로.",
+        "en": "Pop the bubbles to find toy boats hidden in a sunny bubble cove. A hide-and-seek deduction game on a 7×7 board, or the classic 10×10, against six AI levels or a friend on one device."
+      },
+      "tags": {
+        "ko": [
+          "보드",
+          "두뇌"
+        ],
+        "en": [
+          "Board",
+          "Strategy"
+        ]
+      },
+      "status": "soon",
+      "playMode": "self"
     }
   ]
 }
