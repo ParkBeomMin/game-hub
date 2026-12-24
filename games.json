@@ -340,6 +340,29 @@
       "playMode": "self",
       "released": "2026-12-21",
       "url": "https://parkbeommin.github.io/plopkeel/"
+    },
+    {
+      "id": "triorim",
+      "name": {
+        "ko": "세잔고리",
+        "en": "Triorim"
+      },
+      "shortDescription": {
+        "ko": "햇살 도자기 찻상에 찻잔을 놓고 옮겨 셋을 한 줄로 맞추면 상대 찻잔을 하나 치우는 1:1 수싸움. 복숭아 꽃찻잔과 청자 민트 잎찻잔으로 AI나 친구와 한 기기로.",
+        "en": "Place and slide teacups on a sunlit ceramic tea tray, and line up three to take one of your rival's cups. A one-on-one strategy game of peach blossom cups versus celadon mint leaf cups, against AI or a friend on one device."
+      },
+      "tags": {
+        "ko": [
+          "보드",
+          "두뇌"
+        ],
+        "en": [
+          "Board",
+          "Strategy"
+        ]
+      },
+      "status": "soon",
+      "playMode": "self"
     }
   ]
 }
