@@ -382,6 +382,12 @@
         "ko": "포근한 구름 천문대의 너도밤나무 판에서 상대 메달을 양쪽에서 끼워 톡 뒤집는 1:1 리버시 두뇌 대결. 밤달 메달과 낮해 메달로 AI나 친구와 한 기기로.",
         "en": "Bracket your rival's medals from both sides and flip them with a tap on a cozy cloud observatory board. A one-on-one reversi strategy game of night-moon medals versus day-sun medals, against AI or a friend on one device."
       },
+      "thumbnail": "assets/games/solpip-thumb.webp",
+      "screenshots": [
+        "assets/games/solpip-shot-1.webp",
+        "assets/games/solpip-shot-2.webp",
+        "assets/games/solpip-shot-3.webp"
+      ],
       "tags": {
         "ko": [
           "보드",
@@ -392,8 +398,10 @@
           "Strategy"
         ]
       },
-      "status": "soon",
-      "playMode": "self"
+      "status": "live",
+      "playMode": "self",
+      "released": "2026-12-28",
+      "url": "https://parkbeommin.github.io/solpip/"
     }
   ]
 }
