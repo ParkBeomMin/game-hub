@@ -402,6 +402,29 @@
       "playMode": "self",
       "released": "2026-12-28",
       "url": "https://parkbeommin.github.io/solpip/"
+    },
+    {
+      "id": "dabfolio",
+      "name": {
+        "ko": "콕수첩",
+        "en": "Dabfolio"
+      },
+      "shortDescription": {
+        "ko": "아기 고슴도치와 함께하는 햇살 도장 수첩 노노그램. 가로·세로 숫자가 알려 주는 연속 칸 수만큼 도장을 콕 찍어, 같은 판에서 AI나 친구보다 먼저 숨은 그림을 완성하세요.",
+        "en": "A sunlit pastel stamp sketchbook picture logic puzzle with a baby hedgehog. Stamp consecutive cells matching the row and column numbers, and race AI or a friend to finish the same hidden picture first."
+      },
+      "tags": {
+        "ko": [
+          "노노그램",
+          "두뇌"
+        ],
+        "en": [
+          "Picture logic",
+          "Puzzle"
+        ]
+      },
+      "status": "soon",
+      "playMode": "self"
     }
   ]
 }

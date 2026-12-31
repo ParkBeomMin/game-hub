@@ -9,8 +9,8 @@
       empty: "Nothing released in the last 7 days.", released: (d) => `Released ${d}`, dockK: "NEW · just released", dockGo: "Play",
       date: (d) => `${d.getMonth() + 1}.${String(d.getDate()).padStart(2, "0")}`, longDate: (d) => d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }), title: "Game Hub — free browser games from Hanpan Gongbang", desc: "Free browser games, all made in-house at Hanpan Gongbang. No install, no sign-up. Phone or PC." },
   };
-  const TONES = { trayora: "#dcd3ff", swingloom: "#cfe6ff", rattlecart: "#ffe0c7", quiltrun: "#d3f0dc", cuehop: "#ffd8e3", threadrow: "#f1e4c8", handhoard: "#c6ebe6", pegpatch: "#e6f0b8", mochleap: "#fbe3d3", plopkeel: "#d3f1f7", triorim: "#fbe0d2", solpip: "#dff0e6" };
-  const DOTS = { trayora: "#4aa3e0", swingloom: "#ffd84d", rattlecart: "#f2b630", quiltrun: "#4d7cf0", cuehop: "#e8483a", threadrow: "#d4481a", handhoard: "#1f8f86", pegpatch: "#e07a2a", mochleap: "#e8749a", plopkeel: "#2aa9c4", triorim: "#e8897a", solpip: "#4d8b74" };
+  const TONES = { trayora: "#dcd3ff", swingloom: "#cfe6ff", rattlecart: "#ffe0c7", quiltrun: "#d3f0dc", cuehop: "#ffd8e3", threadrow: "#f1e4c8", handhoard: "#c6ebe6", pegpatch: "#e6f0b8", mochleap: "#fbe3d3", plopkeel: "#d3f1f7", triorim: "#fbe0d2", solpip: "#dff0e6", dabfolio: "#ffefc7" };
+  const DOTS = { trayora: "#4aa3e0", swingloom: "#ffd84d", rattlecart: "#f2b630", quiltrun: "#4d7cf0", cuehop: "#e8483a", threadrow: "#d4481a", handhoard: "#1f8f86", pegpatch: "#e07a2a", mochleap: "#e8749a", plopkeel: "#2aa9c4", triorim: "#e8897a", solpip: "#4d8b74", dabfolio: "#c98568" };
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const S = { lang: readLang(), games: [], filter: "all", ready: false };
 
@@ -248,6 +248,146 @@
       for (const [i, j, v] of fixed.concat(seq.slice(0, n).map(([i, j, v]) => [i + 1, j + 1, v]).filter(([i, j]) => i < N && j < N))) { c.beginPath(); c.moveTo(px(i), py(j)); c.lineTo(v ? px(i) : px(i + 1), v ? py(j + 1) : py(j)); c.stroke(); }
       c.fillStyle = "#cf8550"; for (let i = 0; i <= N; i++) for (let j = 0; j <= N; j++) { c.beginPath(); c.arc(px(i), py(j), 4.2, 0, 7); c.fill(); }
       c.fillStyle = "#e07a2a"; c.beginPath(); c.arc(px(1) + S / 2, py(2) + S / 2, 0.01 + (cyc > 4.5 ? 6 : 0), 0, 7); c.fill();
+    },
+    dabfolio(c, t) { // code-drawn teaser: pastel stamps reveal a heart in a sunlit cream sketchbook beside a baby hedgehog (no art yet)
+      c.save();
+      const bg = c.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, "#fff8e6"); bg.addColorStop(1, "#fdebc4");
+      c.fillStyle = bg; c.fillRect(0, 0, W, H);
+      c.fillStyle = "rgba(255,255,255,.4)";
+      c.beginPath(); c.moveTo(150, 0); c.lineTo(190, 0); c.lineTo(92, H); c.lineTo(48, H); c.closePath(); c.fill();
+      c.beginPath(); c.moveTo(207, 0); c.lineTo(227, 0); c.lineTo(132, H); c.lineTo(110, H); c.closePath(); c.fill();
+      const circle = (x, y, r, color) => { c.fillStyle = color; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
+      const oval = (x, y, rx, ry, color, rot = 0) => { c.fillStyle = color; c.beginPath(); c.ellipse(x, y, rx, ry, rot, 0, 7); c.fill(); };
+      // morning sun
+      c.strokeStyle = "#efc66f"; c.lineWidth = 2; c.lineCap = "round";
+      for (let k = 0; k < 8; k++) {
+        const a = k * Math.PI / 4 + t * 0.08;
+        c.beginPath(); c.moveTo(211 + Math.cos(a) * 17, 30 + Math.sin(a) * 17); c.lineTo(211 + Math.cos(a) * 22, 30 + Math.sin(a) * 22); c.stroke();
+      }
+      circle(211, 30, 13, "#f6d37f");
+      // cream spiral sketchbook
+      c.fillStyle = "#f3a99b"; rr(c, 137, 7, 13, 14, 3);
+      c.fillStyle = "#a8d5bf"; rr(c, 153, 7, 13, 14, 3);
+      c.fillStyle = "rgba(120,85,40,.14)"; rr(c, 13, 15, 161, 158, 12);
+      c.fillStyle = "#e8c89f"; rr(c, 11, 11, 161, 158, 12);
+      c.fillStyle = "#fff9f0"; rr(c, 20, 15, 148, 149, 8);
+      for (let y = 27; y <= 153; y += 21) {
+        circle(23, y, 2.5, "#d8c3a5");
+        c.strokeStyle = "#a98b70"; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(9, y); c.lineTo(23, y); c.stroke();
+      }
+      const pic = ["01010", "11111", "11111", "01110", "00100"];
+      const clues = (a) => {
+        const out = []; let n = 0;
+        for (const v of a) { if (v === "1") n++; else if (n) { out.push(n); n = 0; } }
+        if (n) out.push(n);
+        return out.length ? out.join(" ") : "0";
+      };
+      const N = 5, S = 22, X0 = 52, Y0 = 43;
+      const all = [];
+      for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) if (pic[j][i] === "1") all.push([i, j]);
+      const initial = 5, step = 0.3, start = 0.6;
+      const cyc = t % 7;
+      const doneAt = start + (all.length - initial) * step;
+      const timeOf = (i, j) => {
+        const k = all.findIndex((q) => q[0] === i && q[1] === j);
+        return k < 0 ? Infinity : k < initial ? -1 : start + (k - initial) * step;
+      };
+      const filled = (i, j) => cyc >= timeOf(i, j);
+      c.save();
+      c.globalAlpha = cyc < 6.55 ? 1 : Math.max(0, (7 - cyc) / 0.45);
+      c.textAlign = "center"; c.textBaseline = "middle"; c.font = "bold 10px sans-serif";
+      for (let j = 0; j < N; j++) {
+        const done = pic[j].split("").every((v, i) => v !== "1" || filled(i, j));
+        c.fillStyle = done ? "#6c7285" : "#242b42";
+        c.fillText(clues(pic[j].split("")).replaceAll(" ", "  "), X0 - 13, Y0 + j * S + S / 2 + 0.5);
+      }
+      for (let i = 0; i < N; i++) {
+        const col = pic.map((row) => row[i]);
+        const done = col.every((v, j) => v !== "1" || filled(i, j));
+        c.fillStyle = done ? "#6c7285" : "#242b42";
+        const list = clues(col).split(" ");
+        list.forEach((v, k) => c.fillText(v, X0 + i * S + S / 2, Y0 - 7 - (list.length - 1 - k) * 10));
+      }
+      for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+        const x = X0 + i * S, y = Y0 + j * S;
+        c.fillStyle = (i + j) % 2 ? "#f4ebdc" : "#f8f0e3"; c.fillRect(x, y, S - 1, S - 1);
+        if (filled(i, j)) {
+          const age = cyc - timeOf(i, j), q = Math.min(1, age / 0.2);
+          const size = (S - 3) * (1.25 - 0.25 * q);
+          c.fillStyle = "#6a5c9e";
+          rr(c, x + (S - 1 - size) / 2, y + (S - 1 - size) / 2 + 1, size, size, 4);
+          c.fillStyle = j < 2 ? "#e98f91" : j < 3 ? "#e7a078" : "#7b6dad";
+          rr(c, x + (S - 1 - size) / 2, y + (S - 1 - size) / 2 - 1, size, size - 1, 4);
+          c.fillStyle = "rgba(255,255,255,.32)"; rr(c, x + 4, y + 3, S - 11, 2.5, 1);
+        } else if (pic[j][i] === "0") {
+          c.strokeStyle = "#a39a8c"; c.lineWidth = 1.5;
+          c.beginPath(); c.moveTo(x + 8, y + 8); c.lineTo(x + 13, y + 13); c.moveTo(x + 13, y + 8); c.lineTo(x + 8, y + 13); c.stroke();
+        }
+      }
+      // wooden rubber stamp moves between cells
+      if (cyc >= start - 0.35 && cyc < doneAt) {
+        const k = Math.max(0, Math.min(all.length - initial - 1, Math.floor((cyc - start) / step) + 1));
+        const cell = all[initial + k];
+        const next = start + k * step;
+        const dist = Math.min(1, Math.max(0, (next - cyc) / step));
+        const sx = X0 + cell[0] * S + S / 2;
+        const sy = Y0 + cell[1] * S + S / 2 + 7 - Math.sin(dist * Math.PI) * 14 - 3;
+        c.fillStyle = "#d9ad7b"; rr(c, sx - 3.5, sy - 23, 7, 17, 3);
+        circle(sx, sy - 23, 6.5, "#e8c49a");
+        c.fillStyle = "#c99c6a"; rr(c, sx - 10, sy - 10, 20, 6, 2);
+        c.fillStyle = "#6a5c9e"; rr(c, sx - 9, sy - 5, 18, 5, 1.5);
+      }
+      c.restore();
+      // baby hedgehog with a mint beret
+      const happy = cyc >= doneAt && cyc < 6.55;
+      const hop = happy ? Math.abs(Math.sin((cyc - doneAt) * 5)) * 6 : 0;
+      oval(205, 163, 24, 4, "rgba(120,85,40,.14)");
+      c.save(); c.translate(205, 132 - hop);
+      c.fillStyle = "#b9845d"; c.beginPath();
+      for (let k = 0; k <= 24; k++) {
+        const a = -Math.PI + k * Math.PI / 12;
+        const r = k % 2 ? 23 : 28;
+        c.lineTo(Math.cos(a) * r, Math.sin(a) * r * 0.96);
+      }
+      c.closePath(); c.fill();
+      oval(-12, 26, 8, 4.5, "#946448"); oval(12, 26, 8, 4.5, "#946448");
+      oval(0, 7, 20, 21, "#fff0d4");
+      circle(-15, -10, 5, "#ffe3bc"); circle(15, -10, 5, "#ffe3bc");
+      oval(-1, -22, 16, 6.5, "#a3d3ba", -0.12);
+      circle(-1, -29, 2, "#8cc3aa");
+      const blink = !happy && (t % 3.7) < 0.13;
+      for (const x of [-7, 7]) {
+        if (happy || blink) {
+          c.strokeStyle = "#4d382c"; c.lineWidth = 1.7; c.beginPath();
+          if (happy) c.arc(x, 1, 2.8, Math.PI, 0); else { c.moveTo(x - 2.5, 0); c.lineTo(x + 2.5, 0); }
+          c.stroke();
+        } else {
+          circle(x, 0, 2.5, "#443025"); circle(x - 0.7, -0.8, 0.8, "#ffffff");
+        }
+      }
+      oval(-12, 7, 4, 2.5, "#f3b5a7"); oval(12, 7, 4, 2.5, "#f3b5a7");
+      oval(0, 5, 3, 2.2, "#5b4032");
+      c.strokeStyle = "#6b4b38"; c.lineWidth = 1.2; c.beginPath(); c.arc(0, 7, 3.2, 0.15 * Math.PI, 0.85 * Math.PI); c.stroke();
+      // little stamp held by the hedgehog
+      c.save(); c.translate(happy ? 19 : 0, happy ? -5 : 23); c.rotate(happy ? 0.25 : 0);
+      c.fillStyle = "#d6aa79"; rr(c, -2, -7, 4, 8, 2);
+      circle(0, -7, 3.5, "#dfb88c");
+      c.fillStyle = "#b48d65"; rr(c, -6, 0, 12, 3, 1);
+      c.fillStyle = "#7b6dad"; rr(c, -6, 3, 12, 2.5, 1);
+      c.restore();
+      oval(happy ? -22 : -8, happy ? -3 : 23, 4.5, 3.8, "#ffe3bc");
+      oval(happy ? 23 : 8, happy ? 3 : 23, 4.5, 3.8, "#ffe3bc");
+      c.restore();
+      // tiny stars
+      for (const [x, y, r] of [[185, 72, 4], [229, 82, 5], [184, 158, 3]]) {
+        const z = r * (happy ? 1.1 : 0.75) * (0.9 + 0.1 * Math.sin(t * 3 + x));
+        c.fillStyle = happy ? "#e9b84f" : "#efcf8d";
+        c.beginPath(); c.moveTo(x, y - z); c.quadraticCurveTo(x, y, x + z, y); c.quadraticCurveTo(x, y, x, y + z);
+        c.quadraticCurveTo(x, y, x - z, y); c.quadraticCurveTo(x, y, x, y - z); c.fill();
+      }
+      c.restore();
     },
   };
   const live = new Set();
